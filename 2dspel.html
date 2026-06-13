@@ -1,0 +1,261 @@
+const nivaer = [
+  {
+    namn: "Nivå 1",
+    startX: 50,
+    startY: 300,
+    spikar: [
+      { x: 300, y: markY - 20, bredd: 40, höjd: 20 }
+    ],
+    portal: { x: 620, y: markY - 60, bredd: 35, höjd: 60 }
+  },
+  {
+    namn: "Nivå 2",
+    startX: 50,
+    startY: 300,
+    spikar: [
+      { x: 220, y: markY - 20, bredd: 40, höjd: 20 },
+      { x: 420, y: markY - 20, bredd: 40, höjd: 20 }
+    ],
+    portal: { x: 620, y: markY - 60, bredd: 35, höjd: 60 }
+  },
+  {
+    namn: "Nivå 3",
+    startX: 50,
+    startY: 300,
+    spikar: [
+      { x: 180, y: markY - 20, bredd: 40, höjd: 20 },
+      { x: 340, y: markY - 20, bredd: 40, höjd: 20 },
+      { x: 500, y: markY - 20, bredd: 40, höjd: 20 }
+    ],
+    portal: { x: 620, y: markY - 60, bredd: 35, höjd: 60 }
+  },
+  {
+    namn: "Nivå 4",
+    startX: 50,
+    startY: 300,
+    spikar: [
+      { x: 140, y: markY - 20, bredd: 35, höjd: 20 },
+      { x: 260, y: markY - 20, bredd: 35, höjd: 20 },
+      { x: 380, y: markY - 20, bredd: 35, höjd: 20 },
+      { x: 500, y: markY - 20, bredd: 35, höjd: 20 }
+    ],
+    portal: { x: 620, y: markY - 60, bredd: 35, höjd: 60 }
+  },
+  {
+    namn: "Nivå 5",
+    startX: 50,
+    startY: 300,
+    spikar: [
+      { x: 120, y: markY - 20, bredd: 35, höjd: 20 },
+      { x: 220, y: markY - 20, bredd: 35, höjd: 20 },
+      { x: 320, y: markY - 20, bredd: 35, höjd: 20 },
+      { x: 420, y: markY - 20, bredd: 35, höjd: 20 },
+      { x: 520, y: markY - 20, bredd: 35, höjd: 20 }
+    ],
+    portal: { x: 620, y: markY - 60, bredd: 35, höjd: 60 }
+  },
+  {
+    namn: "Nivå 6",
+    startX: 50,
+    startY: 300,
+    spikar: [
+      { x: 160, y: markY - 20, bredd: 50, höjd: 20 },
+      { x: 300, y: markY - 20, bredd: 50, höjd: 20 },
+      { x: 440, y: markY - 20, bredd: 50, höjd: 20 }
+    ],
+    portal: { x: 620, y: markY - 60, bredd: 35, höjd: 60 }
+  },
+  {
+    namn: "Nivå 7",
+    startX: 50,
+    startY: 300,
+    spikar: [
+      { x: 100, y: markY - 20, bredd: 40, höjd: 20 },
+      { x: 200, y: markY - 20, bredd: 40, höjd: 20 },
+      { x: 300, y: markY - 20, bredd: 40, höjd: 20 },
+      { x: 400, y: markY - 20, bredd: 40, höjd: 20 },
+      { x: 500, y: markY - 20, bredd: 40, höjd: 20 }
+    ],
+    portal: { x: 620, y: markY - 60, bredd: 35, höjd: 60 }
+  },
+  {
+    namn: "Nivå 8",
+    startX: 50,
+    startY: 300,
+    spikar: [
+      { x: 130, y: markY - 20, bredd: 60, höjd: 20 },
+      { x: 280, y: markY - 20, bredd: 60, höjd: 20 },
+      { x: 430, y: markY - 20, bredd: 60, höjd: 20 },
+      { x: 560, y: markY - 20, bredd: 35, höjd: 20 }
+    ],
+    portal: { x: 620, y: markY - 60, bredd: 35, höjd: 60 }
+  },
+  {
+    namn: "Nivå 9",
+    startX: 50,
+    startY: 300,
+    spikar: [
+      { x: 100, y: markY - 20, bredd: 35, höjd: 20 },
+      { x: 180, y: markY - 20, bredd: 35, höjd: 20 },
+      { x: 260, y: markY - 20, bredd: 35, höjd: 20 },
+      { x: 340, y: markY - 20, bredd: 35, höjd: 20 },
+      { x: 420, y: markY - 20, bredd: 35, höjd: 20 },
+      { x: 500, y: markY - 20, bredd: 35, höjd: 20 }
+    ],
+    portal: { x: 620, y: markY - 60, bredd: 35, höjd: 60 }
+  },
+  {
+    namn: "Nivå 10",
+    startX: 50,
+    startY: 300,
+    spikar: [
+      { x: 120, y: markY - 20, bredd: 55, höjd: 20 },
+      { x: 240, y: markY - 20, bredd: 55, höjd: 20 },
+      { x: 360, y: markY - 20, bredd: 55, höjd: 20 },
+      { x: 480, y: markY - 20, bredd: 55, höjd: 20 }
+    ],
+    portal: { x: 620, y: markY - 60, bredd: 35, höjd: 60 }
+  },
+  {
+    namn: "Nivå 11",
+    startX: 50,
+    startY: 300,
+    spikar: [
+      { x: 90, y: markY - 20, bredd: 35, höjd: 20 },
+      { x: 160, y: markY - 20, bredd: 35, höjd: 20 },
+      { x: 230, y: markY - 20, bredd: 35, höjd: 20 },
+      { x: 300, y: markY - 20, bredd: 35, höjd: 20 },
+      { x: 370, y: markY - 20, bredd: 35, höjd: 20 },
+      { x: 440, y: markY - 20, bredd: 35, höjd: 20 },
+      { x: 510, y: markY - 20, bredd: 35, höjd: 20 }
+    ],
+    portal: { x: 620, y: markY - 60, bredd: 35, höjd: 60 }
+  },
+  {
+    namn: "Nivå 12",
+    startX: 50,
+    startY: 300,
+    spikar: [
+      { x: 130, y: markY - 20, bredd: 80, höjd: 20 },
+      { x: 300, y: markY - 20, bredd: 80, höjd: 20 },
+      { x: 470, y: markY - 20, bredd: 80, höjd: 20 }
+    ],
+    portal: { x: 620, y: markY - 60, bredd: 35, höjd: 60 }
+  },
+  {
+    namn: "Nivå 13",
+    startX: 50,
+    startY: 300,
+    spikar: [
+      { x: 100, y: markY - 20, bredd: 40, höjd: 20 },
+      { x: 170, y: markY - 20, bredd: 40, höjd: 20 },
+      { x: 260, y: markY - 20, bredd: 40, höjd: 20 },
+      { x: 330, y: markY - 20, bredd: 40, höjd: 20 },
+      { x: 420, y: markY - 20, bredd: 40, höjd: 20 },
+      { x: 490, y: markY - 20, bredd: 40, höjd: 20 },
+      { x: 560, y: markY - 20, bredd: 30, höjd: 20 }
+    ],
+    portal: { x: 620, y: markY - 60, bredd: 35, höjd: 60 }
+  },
+  {
+    namn: "Nivå 14",
+    startX: 50,
+    startY: 300,
+    spikar: [
+      { x: 110, y: markY - 20, bredd: 70, höjd: 20 },
+      { x: 230, y: markY - 20, bredd: 70, höjd: 20 },
+      { x: 350, y: markY - 20, bredd: 70, höjd: 20 },
+      { x: 470, y: markY - 20, bredd: 70, höjd: 20 }
+    ],
+    portal: { x: 620, y: markY - 60, bredd: 35, höjd: 60 }
+  },
+  {
+    namn: "Nivå 15",
+    startX: 50,
+    startY: 300,
+    spikar: [
+      { x: 90, y: markY - 20, bredd: 30, höjd: 20 },
+      { x: 150, y: markY - 20, bredd: 30, höjd: 20 },
+      { x: 210, y: markY - 20, bredd: 30, höjd: 20 },
+      { x: 270, y: markY - 20, bredd: 30, höjd: 20 },
+      { x: 330, y: markY - 20, bredd: 30, höjd: 20 },
+      { x: 390, y: markY - 20, bredd: 30, höjd: 20 },
+      { x: 450, y: markY - 20, bredd: 30, höjd: 20 },
+      { x: 510, y: markY - 20, bredd: 30, höjd: 20 },
+      { x: 570, y: markY - 20, bredd: 25, höjd: 20 }
+    ],
+    portal: { x: 620, y: markY - 60, bredd: 35, höjd: 60 }
+  },
+  {
+    namn: "Nivå 16",
+    startX: 50,
+    startY: 300,
+    spikar: [
+      { x: 120, y: markY - 20, bredd: 90, höjd: 20 },
+      { x: 280, y: markY - 20, bredd: 90, höjd: 20 },
+      { x: 440, y: markY - 20, bredd: 90, höjd: 20 }
+    ],
+    portal: { x: 620, y: markY - 60, bredd: 35, höjd: 60 }
+  },
+  {
+    namn: "Nivå 17",
+    startX: 50,
+    startY: 300,
+    spikar: [
+      { x: 90, y: markY - 20, bredd: 50, höjd: 20 },
+      { x: 180, y: markY - 20, bredd: 50, höjd: 20 },
+      { x: 270, y: markY - 20, bredd: 50, höjd: 20 },
+      { x: 360, y: markY - 20, bredd: 50, höjd: 20 },
+      { x: 450, y: markY - 20, bredd: 50, höjd: 20 },
+      { x: 540, y: markY - 20, bredd: 45, höjd: 20 }
+    ],
+    portal: { x: 620, y: markY - 60, bredd: 35, höjd: 60 }
+  },
+  {
+    namn: "Nivå 18",
+    startX: 50,
+    startY: 300,
+    spikar: [
+      { x: 100, y: markY - 20, bredd: 80, höjd: 20 },
+      { x: 220, y: markY - 20, bredd: 80, höjd: 20 },
+      { x: 340, y: markY - 20, bredd: 80, höjd: 20 },
+      { x: 460, y: markY - 20, bredd: 80, höjd: 20 },
+      { x: 570, y: markY - 20, bredd: 25, höjd: 20 }
+    ],
+    portal: { x: 620, y: markY - 60, bredd: 35, höjd: 60 }
+  },
+  {
+    namn: "Nivå 19",
+    startX: 50,
+    startY: 300,
+    spikar: [
+      { x: 85, y: markY - 20, bredd: 35, höjd: 20 },
+      { x: 140, y: markY - 20, bredd: 35, höjd: 20 },
+      { x: 195, y: markY - 20, bredd: 35, höjd: 20 },
+      { x: 250, y: markY - 20, bredd: 35, höjd: 20 },
+      { x: 305, y: markY - 20, bredd: 35, höjd: 20 },
+      { x: 360, y: markY - 20, bredd: 35, höjd: 20 },
+      { x: 415, y: markY - 20, bredd: 35, höjd: 20 },
+      { x: 470, y: markY - 20, bredd: 35, höjd: 20 },
+      { x: 525, y: markY - 20, bredd: 35, höjd: 20 },
+      { x: 580, y: markY - 20, bredd: 20, höjd: 20 }
+    ],
+    portal: { x: 620, y: markY - 60, bredd: 35, höjd: 60 }
+  },
+  {
+    namn: "Nivå 20",
+    startX: 50,
+    startY: 300,
+    spikar: [
+      { x: 80, y: markY - 20, bredd: 45, höjd: 20 },
+      { x: 145, y: markY - 20, bredd: 45, höjd: 20 },
+      { x: 210, y: markY - 20, bredd: 45, höjd: 20 },
+      { x: 275, y: markY - 20, bredd: 45, höjd: 20 },
+      { x: 340, y: markY - 20, bredd: 45, höjd: 20 },
+      { x: 405, y: markY - 20, bredd: 45, höjd: 20 },
+      { x: 470, y: markY - 20, bredd: 45, höjd: 20 },
+      { x: 535, y: markY - 20, bredd: 45, höjd: 20 }
+    ],
+    portal: { x: 620, y: markY - 60, bredd: 35, höjd: 60 }
+  }
+];

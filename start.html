@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <title>Clicker-spel</title>
+</head>
+<body>
+  <h1>Clicker-spel</h1>
+
+  <p>Poäng: <span id="poang">0</span></p>
+  <p>Poäng per klick: <span id="poangPerKlick">1</span></p>
+  <p>Uppgradering kostar: <span id="kostnad">10</span> poäng</p>
+
+  <hr>
+
+  <p>Rebirths: <span id="rebirths">0</span></p>
+  <p>Rebirth bonus: x<span id="rebirthBonus">1</span></p>
+  <p>Rebirth kostar: <span id="rebirthKostnad">1000</span> poäng</p>
+
+  <button onclick="klicka()">Klicka för poäng</button>
+
+  <br><br>
+
+  <button onclick="uppgradera()">Uppgradera klick</button>
+  <button onclick="rebirth()">Rebirth</button>
+  <button onclick="nollstall()">Nollställ allt</button>
+
+  <br><br>
+
+  <a href="index.html">Tillbaka</a>
+
+  <script>
+    let poang = Number(localStorage.getItem("poang")) || 0;
+    let poangPerKlick = Number(localStorage.getItem("poangPerKlick")) || 1;
+    let kostnad = Number(localStorage.getItem("kostnad")) || 10;
+
+    let rebirths = Number(localStorage.getItem("rebirths")) || 0;
+    let rebirthKostnad = Number(localStorage.getItem("rebirthKostnad")) || 100;
+
+    uppdateraText();
+
+    function klicka() {
+      let rebirthBonus = rebirths + 1;
+      poang = poang + (poangPerKlick * rebirthBonus);
+
+      spara();
+      uppdateraText();
+    }
+
+    function uppgradera() {
+      if (poang >= kostnad) {
+        poang = poang - kostnad;
+        poangPerKlick = poangPerKlick + 1;
+        kostnad = kostnad + 10;
+
+        spara();
+        uppdateraText();
+      } else {
+        alert("Du har inte tillräckligt med poäng!");
+      }
+    }
+
+    function rebirth() {
+      if (poang >= rebirthKostnad) {
+        poang = 0;
+        poangPerKlick = 1;
+        kostnad = 10;
+
+        rebirths = rebirths + 1;
+        rebirthKostnad = rebirthKostnad * 2;
+
+        spara();
+        uppdateraText();
+
+        alert("Rebirth lyckades! Du har nu bättre bonus.");
+      } else {
+        alert("Du behöver fler poäng för rebirth!");
+      }
+    }
+
+    function nollstall() {
+      poang = 0;
+      poangPerKlick = 1;
+      kostnad = 10;
+      rebirths = 0;
+      rebirthKostnad = 100;
+
+      spara();
+      uppdateraText();
+    }
+
+    function spara() {
+      localStorage.setItem("poang", poang);
+      localStorage.setItem("poangPerKlick", poangPerKlick);
+      localStorage.setItem("kostnad", kostnad);
+      localStorage.setItem("rebirths", rebirths);
+      localStorage.setItem("rebirthKostnad", rebirthKostnad);
+    }
+
+    function uppdateraText() {
+      let rebirthBonus = rebirths + 1;
+
+      document.getElementById("poang").textContent = poang;
+      document.getElementById("poangPerKlick").textContent = poangPerKlick;
+      document.getElementById("kostnad").textContent = kostnad;
+
+      document.getElementById("rebirths").textContent = rebirths;
+      document.getElementById("rebirthBonus").textContent = rebirthBonus;
+      document.getElementById("rebirthKostnad").textContent = rebirthKostnad;
+    }
+  </script>
+</body>
+</html>
+

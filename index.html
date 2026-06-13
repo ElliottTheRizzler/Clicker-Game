@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <title>Min webbsida</title>
+</head>
+<body>
+  <h1>Min webbsida</h1>
+
+  <input 
+    type="text" 
+    id="sokRuta" 
+    placeholder="Sök på sidan..."
+    onkeyup="sokSidor()"
+  >
+
+  <ul id="sokResultat"></ul>
+
+  <hr>
+
+  <a href="start.html">
+    <button>Start</button>
+  </a>
+
+  <script>
+    const sidor = [
+      {
+        namn: "Start",
+        beskrivning: "Clicker spel med poäng, uppgradering och rebirth",
+        länk: "start.html"
+      },
+      {
+        namn: "Om sidan",
+        beskrivning: "Information om webbsidan",
+        länk: "om.html"
+      },
+      {
+        namn: "Kontakt",
+        beskrivning: "Kontaktinformation",
+        länk: "kontakt.html"
+      }
+    ];
+
+    function sokSidor() {
+      const sokText = document.getElementById("sokRuta").value.toLowerCase();
+      const resultat = document.getElementById("sokResultat");
+
+      resultat.innerHTML = "";
+
+      if (sokText === "") {
+        return;
+      }
+
+      for (let sida of sidor) {
+        const text = (sida.namn + " " + sida.beskrivning).toLowerCase();
+
+        if (text.includes(sokText)) {
+          const li = document.createElement("li");
+
+          li.innerHTML = `
+            <a href="${sida.länk}">
+              <strong>${sida.namn}</strong>
+            </a>
+            <br>
+            <span>${sida.beskrivning}</span>
+          `;
+
+          resultat.appendChild(li);
+        }
+      }
+    }
+  </script>
+</body>
+</html>
+        
+    
+

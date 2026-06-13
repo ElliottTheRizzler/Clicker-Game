@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <title>Stoppa på 1337</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 80px;
+      background-color: #111;
+      color: white;
+    }
+
+    h1 {
+      font-size: 40px;
+    }
+
+    #timer {
+      font-size: 60px;
+      margin: 30px;
+    }
+
+    button {
+      font-size: 24px;
+      padding: 15px 30px;
+      margin: 10px;
+      cursor: pointer;
+    }
+
+    #resultat {
+      font-size: 28px;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Stoppa på 1337 ms</h1>
+
+  <div id="timer">0 ms</div>
+
+  <button onclick="startaSpel()">Start</button>
+  <button onclick="stoppaSpel()">Stoppa</button>
+  <button onclick="nollstall()">Nollställ</button>
+
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <title>Stoppa på 1337</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 80px;
+      background-color: #111;
+      color: white;
+    }
+
+    h1 {
+      font-size: 40px;
+    }
+
+    #timer {
+      font-size: 60px;
+      margin: 30px;
+    }
+
+    button {
+      font-size: 24px;
+      padding: 15px 30px;
+      margin: 10px;
+      cursor: pointer;
+    }
+
+    #resultat {
+      font-size: 28px;
+      margin-top: 30px;
+    }
+
+    a {
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Stoppa på 1337 ms</h1>
+
+  <p>Tryck på <strong>Space</strong> för att starta och stoppa.</p>
+
+  <div id="timer">0 ms</div>
+
+  <button onclick="startaSpel()">Start</button>
+  <button onclick="stoppaSpel()">Stoppa</button>
+  <button onclick="nollstall()">Nollställ</button>
+
+  <div id="resultat"></div>
+
+  <br><br>
+
+  <a href="index.html">Tillbaka hem</a>
+
+  <script>
+    let startTid = 0;
+    let timerIntervall;
+    let speletAktivt = false;
+    let aktuellTid = 0;
+
+    document.addEventListener("keydown", function(event) {
+      if (event.code === "Space") {
+        event.preventDefault();
+
+        if (speletAktivt) {
+          stoppaSpel();
+        } else {
+          startaSpel();
+        }
+      }
+    });
+
+    function startaSpel() {
+      startTid = Date.now();
+      speletAktivt = true;
+      document.getElementById("resultat").textContent = "";
+
+      clearInterval(timerIntervall);
+
+      timerIntervall = setInterval(function() {
+        aktuellTid = Date.now() - startTid;
+        document.getElementById("timer").textContent = aktuellTid + " ms";
+      }, 1);
+    }
+
+    function stoppaSpel() {
+      if (!speletAktivt) {
+        return;
+      }
+
+      speletAktivt = false;
+      clearInterval(timerIntervall);
+
+      let skillnad = Math.abs(aktuellTid - 1337);
+      let resultatText = "";
+
+      if (aktuellTid === 1337) {
+        resultatText = "PERFEKT! Du stoppade exakt på 1337 ms!";
+      } else if (skillnad <= 10) {
+        resultatText = "Sjukt nära! Du var bara " + skillnad + " ms ifrån.";
+      } else if (skillnad <= 50) {
+        resultatText = "Bra! Du var " + skillnad + " ms ifrån.";
+      } else if (skillnad <= 150) {
+        resultatText = "Helt okej. Du var " + skillnad + " ms ifrån.";
+      } else {
+        resultatText = "Inte ens nära. Du var " + skillnad + " ms ifrån.";
+      }
+
+      document.getElementById("resultat").textContent = resultatText;
+    }
+
+    function nollstall() {
+      clearInterval(timerIntervall);
+      speletAktivt = false;
+      aktuellTid = 0;
+
+      document.getElementById("timer").textContent = "0 ms";
+      document.getElementById("resultat").textContent = "";
+    }
+  </script>
+
+</body>
+</html>
